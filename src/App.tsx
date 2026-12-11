@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import CharacterCard from './components/CharacterCard'
+import CharacterModal from './components/CharacterModal'
 import ErrorMessage from './components/ErrorMessage'
 import Header from './components/Header'
 import SearchBar from './components/SearchBar'
 import SkeletonCard from './components/SkeletonCard'
 import ThemeToggle from './components/ThemeToggle'
+import type { Character } from './schemas'
 import { useCharacters } from './useCharacters'
 import { useDebouncedValue } from './useDebouncedValue'
 import { useTheme } from './useTheme'
@@ -14,6 +16,7 @@ const SEARCH_DEBOUNCE_MS = 400
 
 export default function App() {
   const [input, setInput] = useState('')
+  const [selected, setSelected] = useState<Character | null>(null)
   const { theme, toggleTheme } = useTheme()
   const query = useDebouncedValue(input.trim(), SEARCH_DEBOUNCE_MS)
   const { characters, loading, error, count, total, canShowMore, showMore, retry } = useCharacters(query)
@@ -49,7 +52,7 @@ export default function App() {
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           {characters.map((c) => (
-            <CharacterCard key={c.id} character={c} />
+            <CharacterCard key={c.id} character={c} onOpen={() => setSelected(c)} />
           ))}
           {loading && (
             <>
@@ -73,6 +76,7 @@ export default function App() {
           </div>
         )}
       </main>
+      {selected && <CharacterModal character={selected} onClose={() => setSelected(null)} />}
     </div>
   )
 }
