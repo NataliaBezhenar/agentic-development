@@ -1,19 +1,38 @@
+import { useState } from 'react'
 import CharacterCard from './components/CharacterCard'
 import ErrorMessage from './components/ErrorMessage'
 import Header from './components/Header'
+import SearchBar from './components/SearchBar'
 import SkeletonCard from './components/SkeletonCard'
 import { useCharacters } from './useCharacters'
+import { useDebouncedValue } from './useDebouncedValue'
 
 const SKELETON_COUNT = 12
+const SEARCH_DEBOUNCE_MS = 400
 
 export default function App() {
-  const { characters, loading, error, canShowMore, showMore, retry } = useCharacters()
+  const [input, setInput] = useState('')
+  const query = useDebouncedValue(input.trim(), SEARCH_DEBOUNCE_MS)
+  const { characters, loading, error, count, total, canShowMore, showMore, retry } = useCharacters(query)
+  // Counter only while a search is active and has results. It stays visible while more
+  // results load, and is hidden while the first page of a new query loads or the query is stale.
+  const showCounter =
+    query !== '' &&
+    input.trim() === query &&
+    !error &&
+    count !== null &&
+    count > 0 &&
+    (!loading || characters.length > 0)
+  const counter = showCounter
+    ? `Found ${count} ${count === 1 ? 'result' : 'results'}${total !== null ? ` of ${total}` : ''}`
+    : undefined
   const isEmpty = !loading && !error && characters.length === 0
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <Header />
       <main className="mx-auto max-w-6xl px-6 py-8">
+        <SearchBar value={input} onChange={setInput} counter={counter} />
         <div
           role={loading ? 'status' : undefined}
           aria-busy={loading}

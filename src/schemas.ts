@@ -12,6 +12,7 @@ export const CharacterSchema = z.object({
 
 export const PageInfoSchema = z.object({
   next: z.string().nullable(),
+  count: z.number(),
 })
 
 export const CharactersResponseSchema = z.object({
@@ -23,6 +24,7 @@ export const CharactersResponseSchema = z.object({
 export const CharactersPageSchema = CharactersResponseSchema.transform(({ results, info }) => ({
   results,
   hasNext: info.next !== null,
+  count: info.count,
 }))
 
 export type CharacterStatus = z.infer<typeof CharacterStatusSchema>
