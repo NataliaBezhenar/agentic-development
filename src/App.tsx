@@ -4,14 +4,17 @@ import ErrorMessage from './components/ErrorMessage'
 import Header from './components/Header'
 import SearchBar from './components/SearchBar'
 import SkeletonCard from './components/SkeletonCard'
+import ThemeToggle from './components/ThemeToggle'
 import { useCharacters } from './useCharacters'
 import { useDebouncedValue } from './useDebouncedValue'
+import { useTheme } from './useTheme'
 
 const SKELETON_COUNT = 12
 const SEARCH_DEBOUNCE_MS = 400
 
 export default function App() {
   const [input, setInput] = useState('')
+  const { theme, toggleTheme } = useTheme()
   const query = useDebouncedValue(input.trim(), SEARCH_DEBOUNCE_MS)
   const { characters, loading, error, count, total, canShowMore, showMore, retry } = useCharacters(query)
   // Counter only while a search is active and has results. It stays visible while more
@@ -29,10 +32,17 @@ export default function App() {
   const isEmpty = !loading && !error && characters.length === 0
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <Header />
       <main className="mx-auto max-w-6xl px-6 py-8">
-        <SearchBar value={input} onChange={setInput} counter={counter} />
+        <div className="mb-6">
+          <SearchBar
+            value={input}
+            onChange={setInput}
+            counter={counter}
+            trailing={<ThemeToggle theme={theme} onToggle={toggleTheme} />}
+          />
+        </div>
         <div
           role={loading ? 'status' : undefined}
           aria-busy={loading}
@@ -50,13 +60,13 @@ export default function App() {
             </>
           )}
         </div>
-        {isEmpty && <p className="py-12 text-center text-slate-400">No characters found</p>}
+        {isEmpty && <p className="py-12 text-center text-slate-500 dark:text-slate-400">No characters found</p>}
         {error && <ErrorMessage message={error} onRetry={retry} />}
         {canShowMore && !error && !loading && characters.length > 0 && (
           <div className="mt-8 flex justify-center">
             <button
               onClick={showMore}
-              className="rounded-lg bg-lime-500 px-6 py-2 font-semibold text-slate-900 hover:bg-lime-400"
+              className="rounded-lg bg-lime-700 px-6 py-2 font-semibold text-white hover:bg-lime-800 dark:bg-lime-500 dark:text-slate-900 dark:hover:bg-lime-400"
             >
               Show more
             </button>

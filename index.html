@@ -4,6 +4,22 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Pre-paint theme. Key, media query and resolveTheme are injected from src/themeConfig.ts by vite.config.ts. -->
+    <script>
+      (function () {
+        var resolveTheme = __THEME_RESOLVE__;
+        var saved = null;
+        var systemDark = null;
+        try {
+          saved = localStorage.getItem(__THEME_STORAGE_KEY__);
+        } catch (e) {}
+        try {
+          if (window.matchMedia) systemDark = window.matchMedia(__THEME_MEDIA_QUERY__).matches;
+        } catch (e) {}
+        document.documentElement.classList.toggle('dark', resolveTheme(saved, systemDark).dark);
+      })();
+    </script>
     <title>Rick and Morty Gallery</title>
   </head>
   <body>

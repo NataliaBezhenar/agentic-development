@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Shared height of the search field and the theme toggle; rem keeps them aligned at any font size. */
+:root {
+  --control-size: 2.625rem;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 body {
-  @apply bg-slate-950;
+  @apply bg-slate-50 dark:bg-slate-950;
 }
