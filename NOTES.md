@@ -486,3 +486,9 @@ Chrome, `http://localhost:5199`, dev-сервер Vite:
 - Прочитав консоль після виправлень: помилок немає, лише навмисне попередження під час моку.
 
 Не перевірялось: Safari/Firefox, скрінрідер, справжні мобільні пристрої, світла тема й вузький екран для нової розкладки, картки після «Show more», реальні миша й Tab (події емулювались програмно), помилка мережі при відкритому вікні.
+
+### Deploy
+
+GitHub Pages: https://nataliabezhenar.github.io/agentic-development/
+
+Деплой робить GitHub Actions (`.github/workflows/deploy.yml`) при кожному пуші в `main`. У налаштуваннях репозиторію (Settings → Pages) джерело має бути «GitHub Actions».

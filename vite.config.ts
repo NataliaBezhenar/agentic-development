@@ -17,5 +17,7 @@ function themeConstants(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative asset paths, so the build works from the GitHub Pages sub-path (/<repo>/).
+  base: './',
   plugins: [react(), tailwindcss(), themeConstants()],
 })
